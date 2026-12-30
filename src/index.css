@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-pv-bg: #090D16;
+  --color-pv-surface: #111625;
+  --color-pv-surface-2: #171E31;
+  --color-pv-border: #25304D;
+  --color-pv-purple: #8B5CF6;
+  --color-pv-blue: #38BDF8;
+  --color-pv-orange: #FB923C;
+  --color-pv-lime: #84CC16;
+  --color-pv-text: #F1F5F9;
+  --color-pv-muted: #94A3B8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #090D16;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #090D16;
+    background-image:
+      radial-gradient(ellipse 60% 42% at 10% 0%, rgba(139, 92, 246, 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 92% 6%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(ellipse 48% 35% at 85% 92%, rgba(251, 146, 60, 0.08), transparent 60%),
+      radial-gradient(ellipse 45% 32% at 12% 94%, rgba(132, 204, 22, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.pv-card {
+  background: linear-gradient(180deg, rgba(23, 30, 49, 0.94) 0%, rgba(17, 22, 37, 0.96) 100%);
+  border: 1px solid rgba(55, 71, 108, 0.55);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.72);
+}
+
+.pv-card-hover {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.pv-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.7);
+  box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(139, 92, 246, 0.45);
+}
+
+.pv-glow-purple {
+  box-shadow: 0 0 24px -6px rgba(139, 92, 246, 0.55);
+}
+
+.pv-glow-blue {
+  box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.5);
+}
+
+.pv-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 3D flip utilities for Memory Match */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Dark sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0D1220;
+}
+::-webkit-scrollbar-thumb {
+  background: #2B3759;
+  border-radius: 999px;
+  border: 2px solid #0D1220;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #46588A;
+}
+
+/* Seamless dark navy/charcoal reskin for preserved Playroom games inside PLAYVERSE */
+.pv-legacy-dark .rounded-\[2\.25rem\],
+.pv-legacy-dark .rounded-\[2rem\],
+.pv-legacy-dark .rounded-3xl {
+  background-image: none !important;
+  background-color: #12182B !important;
+  border-color: #26324E !important;
+  color: #E2E8F0 !important;
+}
+
+.pv-legacy-dark [class*="bg-white"],
+.pv-legacy-dark [class*="bg-\[#FFFDFB\]"],
+.pv-legacy-dark [class*="bg-\[#FAF"],
+.pv-legacy-dark [class*="bg-\[#FBF"],
+.pv-legacy-dark [class*="bg-\[#F8F"],
+.pv-legacy-dark [class*="bg-\[#F7F"],
+.pv-legacy-dark [class*="bg-\[#F5F"],
+.pv-legacy-dark [class*="bg-\[#F3E"],
+.pv-legacy-dark [class*="bg-\[#F4E"],
+.pv-legacy-dark [class*="bg-\[#F2E"],
+.pv-legacy-dark [class*="bg-\[#F1E"],
+.pv-legacy-dark [class*="bg-\[#EFE"],
+.pv-legacy-dark [class*="bg-\[#EDE"],
+.pv-legacy-dark [class*="bg-\[#EBF"],
+.pv-legacy-dark [class*="bg-\[#E9F"],
+.pv-legacy-dark [class*="bg-\[#E6F"],
+.pv-legacy-dark [class*="bg-\[#FFE"],
+.pv-legacy-dark [class*="bg-\[#FFD"],
+.pv-legacy-dark [class*="bg-\[#DDF"] {
+  background-color: #18223A !important;
+  border-color: #2C3A5E !important;
+  color: #F1F5F9 !important;
+}
+
+.pv-legacy-dark [style*="background-color"] {
+  background-color: #161E34 !important;
+  border-color: #2C3B61 !important;
+}
+
+.pv-legacy-dark [class*="text-\[#352B3B\]"],
+.pv-legacy-dark [class*="text-\[#4"],
+.pv-legacy-dark [class*="text-\[#5"],
+.pv-legacy-dark [class*="text-\[#6"],
+.pv-legacy-dark [class*="text-\[#7"],
+.pv-legacy-dark [class*="text-\[#8"] {
+  color: #CBD5E1 !important;
+}
+
+.pv-legacy-dark h1,
+.pv-legacy-dark h2,
+.pv-legacy-dark h3,
+.pv-legacy-dark h4,
+.pv-legacy-dark strong {
+  color: #F8FAFC !important;
+}
+
+.pv-legacy-dark .paper-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px) !important;
+}
+
+/* Keep SVGs colorful and untouched inside legacy games */
+.pv-legacy-dark svg {
+  color: inherit;
+}
+
+/* Word Detective feedback tiles stay vivid */
+.pv-legacy-dark .bg-\[\#BFEBD9\] {
+  background-color: #84CC16 !important;
+  border-color: #D9F99D !important;
+  color: #090D16 !important;
+}
+.pv-legacy-dark .bg-\[\#FFE7A3\] {
+  background-color: #FB923C !important;
+  border-color: #FED7AA !important;
+  color: #090D16 !important;
+}
+.pv-legacy-dark .bg-\[\#E9E1EC\] {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+  color: #94A3B8 !important;
+}
